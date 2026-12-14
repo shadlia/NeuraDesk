@@ -61,23 +61,23 @@
 
 ### 🚧 Not Working Yet
 These are started or shown in the UI, but do not work end to end today:
-- **Dashboard Insights and "Neural Tip":** sample text, not real AI output.
-- **Document upload (RAG):** files cannot be uploaded or searched yet.
-- **Streaming responses:** replies arrive all at once.
-- **Archive:** no way to archive or restore chats.
-- **Favorites:** toggling a favorite in chat is not saved to the server.
-- **Landing page:** mentions task management, daily planning and a creative assistant, which are not built.
+- **Dashboard Insights and "Neural Tip":** ([#13](https://github.com/shadlia/NeuraDesk/issues/13)) sample text, not real AI output.
+- **Document upload (RAG):** ([#14](https://github.com/shadlia/NeuraDesk/issues/14)) files cannot be uploaded or searched yet.
+- **Streaming responses:** ([#15](https://github.com/shadlia/NeuraDesk/issues/15)) replies arrive all at once.
+- **Archive:** ([#16](https://github.com/shadlia/NeuraDesk/issues/16)) no way to archive or restore chats.
+- **Favorites:** ([#17](https://github.com/shadlia/NeuraDesk/issues/17)) toggling a favorite in chat is not saved to the server.
+- **Landing page:** ([#18](https://github.com/shadlia/NeuraDesk/issues/18)) mentions task management, daily planning and a creative assistant, which are not built.
 
 ### 🗺️ Roadmap
-Planned work is tracked in [GitHub Issues](https://github.com/shadlia/NeuraDesk/issues), not in this README. Standout ideas carry the [`feature`](https://github.com/shadlia/NeuraDesk/issues?q=is%3Aissue+label%3Afeature) label.
+Planned work is tracked in [GitHub Issues](https://github.com/shadlia/NeuraDesk/issues), not in this README. Standout ideas carry the [`feature`](https://github.com/shadlia/NeuraDesk/issues?q=is%3Aissue+label%3Afeature) label, and unfinished items carry [`unfinished`](https://github.com/shadlia/NeuraDesk/issues?q=is%3Aissue+label%3Aunfinished).
 
 The direction: a growth journal that writes itself from your conversations.
-1. **Proof-of-work generator:** weekly recaps, review notes and CV bullets from your milestones and skills.
-2. **Real proactive nudges:** tips generated from your own memory.
-3. **Glass-box memory:** a Memory Explorer showing where each fact came from, with edit and forget.
-4. **Decision journal:** remembers your decisions and reasons, and follows up later.
-5. **Skill gap map:** compares your skills to a target role and suggests next steps.
-6. **Portable memory:** share your memory with other AI tools through MCP.
+1. **Proof-of-work generator:** ([#7](https://github.com/shadlia/NeuraDesk/issues/7)) weekly recaps, review notes and CV bullets from your milestones and skills.
+2. **Real proactive nudges:** ([#8](https://github.com/shadlia/NeuraDesk/issues/8)) tips generated from your own memory.
+3. **Glass-box memory:** ([#9](https://github.com/shadlia/NeuraDesk/issues/9)) a Memory Explorer showing where each fact came from, with edit and forget.
+4. **Decision journal:** ([#10](https://github.com/shadlia/NeuraDesk/issues/10)) remembers your decisions and reasons, and follows up later.
+5. **Skill gap map:** ([#11](https://github.com/shadlia/NeuraDesk/issues/11)) compares your skills to a target role and suggests next steps.
+6. **Portable memory:** ([#12](https://github.com/shadlia/NeuraDesk/issues/12)) share your memory with other AI tools through MCP.
 
 > 📊 **See [MILESTONES.md](./MILESTONES.md) for detailed progress tracking.**
 
