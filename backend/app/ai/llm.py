@@ -86,6 +86,30 @@ class LLMService:
             prompt_template, user_content, trace_name, conversation_id, langfuse_config
         )
 
+    def invoke_with_system_prompt(
+        self,
+        system_prompt: str,
+        user_content: str,
+        trace_name: str,
+        model_id: Optional[str] = None,
+    ) -> str:
+        """
+        Single-shot call with a prompt that lives in the codebase (not in Langfuse).
+        No conversation memory. Still traced in Langfuse under ``trace_name``.
+        """
+        model = self._create_huggingface_model(model_id)
+        response = model.invoke(
+            [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_content},
+            ],
+            config={
+                "callbacks": [LangfuseConfig()._initialize_with_langchain()],
+                "run_name": trace_name,
+            },
+        )
+        return getattr(response, "content", "") or ""
+
     # ── Private Helpers ──────────────────────────────────────────────
 
     def _invoke_classification(self, prompt_template: str, user_content: str, structured_output):

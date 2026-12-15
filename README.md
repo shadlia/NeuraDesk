@@ -252,6 +252,13 @@ CREATE TABLE messages (
 - **Response:** `{ status: "success" }`
 - **Behavior:** Permanently deletes conversation and all associated messages
 
+**POST `/api/v1/proof-of-work/generate`**
+- **Auth:** `Authorization: Bearer <Supabase access token>`. The user is read from the token, not from the request.
+- **Request:** `{ format: "weekly_recap" | "review_notes" | "cv_bullets" | "linkedin_post", start_date?, end_date? }`
+- **Response:** `{ title, items: [{ text, sources }], text, memories_used, dropped_items }`
+- **Behavior:** Drafts the chosen format from the user's stored milestones, projects and skills in the date range. Lines that do not cite a stored memory are dropped.
+- **Tests:** `cd backend && pip install -r requirements-dev.txt && pytest`
+
 ---
 
 ## Architecture & Design Principles

@@ -88,6 +88,35 @@ class MemoryRepository:
 
         return facts
 
+    async def get_facts_by_categories(
+        self, user_id: str, categories: List[MemoryType], limit: int = 1000
+    ) -> List[MemoryFact]:
+        """Retrieve a user's facts in any of the given categories, newest first"""
+        result = (
+            self.client.table(self.table_name)
+            .select("*")
+            .eq("user_id", user_id)
+            .in_("category", [c.value for c in categories])
+            .order("created_at", desc=True)
+            .limit(limit)
+            .execute()
+        )
+
+        return [
+            MemoryFact(
+                id=row["id"],
+                user_id=row["user_id"],
+                category=MemoryType(row["category"]),
+                importance=float(row["importance"]),
+                key=row["key"],
+                value=row["value"],
+                context=row.get("context"),
+                created_at=row["created_at"],
+                updated_at=row["updated_at"],
+            )
+            for row in result.data
+        ]
+
     async def update_fact(self, fact_id: str, user_id: str, updates: dict) -> Optional[MemoryFact]:
         """Update an existing fact"""
         result = (
