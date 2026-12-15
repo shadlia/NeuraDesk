@@ -1,5 +1,14 @@
 import { client } from "./client";
-import { LLMRequest, LLMResponse, Conversation, Message, MemoryFact } from "../types/api";
+import { supabase } from "@/integrations/supabase/client";
+import {
+  LLMRequest,
+  LLMResponse,
+  Conversation,
+  Message,
+  MemoryFact,
+  ProofOfWorkDraft,
+  ProofOfWorkRequest,
+} from "../types/api";
 
 export const api = {
   askLLM: async (data: LLMRequest): Promise<LLMResponse> => {
@@ -50,6 +59,20 @@ export const api = {
   deleteMemory: async (factId: string, userId: string): Promise<void> => {
     return client<void>(`/api/v1/memory/${factId}?user_id=${userId}`, {
       method: "DELETE",
+    });
+  },
+
+  // Sends the login token instead of a user id: the backend reads the user from it.
+  generateProofOfWork: async (data: ProofOfWorkRequest): Promise<ProofOfWorkDraft> => {
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+    if (!session) throw new Error("Please sign in again.");
+
+    return client<ProofOfWorkDraft>("/api/v1/proof-of-work/generate", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${session.access_token}` },
+      body: JSON.stringify(data),
     });
   },
 };

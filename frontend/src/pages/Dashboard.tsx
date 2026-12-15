@@ -2,6 +2,7 @@ import { Brain, FileText, Settings, Zap } from "lucide-react";
 import { Navigation } from "@/components/layout/Navigation";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { StatsWidget, QuickActions, RecentConversations, GrowthBoardWidget, FutureFeatureCard, InsightsWidget } from "@/components/dashboard/DashboardWidgets";
+import { ProofOfWorkWidget } from "@/components/dashboard/ProofOfWorkWidget";
 import { useAuth } from "@/contexts/AuthContext";
 import { Badge } from "@/components/ui/badge";
 
@@ -104,7 +105,13 @@ const Dashboard = () => {
                 </div>
             </div>
 
-            {/* 3. DISCOVERY */}
+            {/* 4. PROOF OF WORK */}
+            <div className="space-y-4 pt-6">
+                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/50 ml-1">Proof of Work</h3>
+                <ProofOfWorkWidget />
+            </div>
+
+            {/* 5. DISCOVERY */}
             <div className="pt-16 border-t border-border/30">
               <div className="flex items-center gap-4 mb-10">
                  <div className="h-1 w-12 bg-accent/20 rounded-full" />
