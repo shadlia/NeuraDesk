@@ -16,6 +16,7 @@ import re
 from types import SimpleNamespace
 
 import pytest
+from fakes import FakeSupabase
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
@@ -61,57 +62,6 @@ ROWS = [
 ]
 
 
-class FakeQuery:
-    """The small part of the Supabase query builder the repository uses."""
-
-    def __init__(self, db, table):
-        self.db, self.table = db, table
-        self.filters = []
-        self.max_rows = None
-        self.newest_first = False
-
-    def select(self, _columns):
-        return self
-
-    def eq(self, column, value):
-        self.filters.append(lambda r: r[column] == value)
-        return self
-
-    def in_(self, column, values):
-        self.filters.append(lambda r: r[column] in values)
-        return self
-
-    def order(self, column, desc=False):
-        assert column == "created_at"
-        self.newest_first = desc
-        return self
-
-    def limit(self, n):
-        self.max_rows = n
-        return self
-
-    def execute(self):
-        self.db.queries += 1
-        rows = [r for r in self.db.tables[self.table] if all(f(r) for f in self.filters)]
-        rows.sort(key=lambda r: r["created_at"], reverse=self.newest_first)
-        return SimpleNamespace(data=rows[: self.max_rows])
-
-
-class FakeSupabase:
-    def __init__(self, rows):
-        self.tables = {TABLE: rows}
-        self.queries = 0
-        self.auth = SimpleNamespace(get_user=self._get_user)
-
-    def table(self, name):
-        return FakeQuery(self, name)
-
-    def _get_user(self, jwt):
-        if jwt not in TOKENS:
-            raise ValueError("invalid JWT")  # the real client raises on a bad token too
-        return SimpleNamespace(user=SimpleNamespace(id=TOKENS[jwt]))
-
-
 class FakeModel:
     """Stands in for the language model. Records what it was asked."""
 
@@ -146,7 +96,7 @@ def env(monkeypatch):
     from app.database.client import supabase_client
     from app.services import proof_of_work_service
 
-    db = FakeSupabase(list(ROWS))
+    db = FakeSupabase({TABLE: list(ROWS)}, TOKENS)
     model = FakeModel()
     monkeypatch.setattr(supabase_client, "_client", db)
     monkeypatch.setattr(proof_of_work_service, "_default_llm", model)

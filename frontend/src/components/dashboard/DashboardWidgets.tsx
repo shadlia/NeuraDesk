@@ -22,7 +22,7 @@ export const StatsWidget = () => {
       if (!user?.id) return;
       
       try {
-        const conversations = await api.getConversations(user.id);
+        const conversations = await api.getConversations();
         setConversationCount(conversations.length);
       } catch (err) {
         console.error("Failed to fetch stats:", err);
@@ -111,7 +111,7 @@ export const RecentConversations = () => {
       
       try {
         setLoading(true);
-        const data = await api.getConversations(user.id);
+        const data = await api.getConversations();
         const sorted = data.sort((a, b) => 
           new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime()
         ).slice(0, 4); // Show 4 instead of 3

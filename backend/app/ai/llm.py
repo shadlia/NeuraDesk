@@ -1,17 +1,16 @@
-import os
 import json
-from typing import Optional, List
+import os
 
-from pydantic import BaseModel
-from langgraph.checkpoint.memory import InMemorySaver
 from langchain.agents import create_agent
 from langchain_huggingface import (
-    HuggingFaceEndpoint,
     ChatHuggingFace,
+    HuggingFaceEndpoint,
     HuggingFaceEndpointEmbeddings,
 )
+from langgraph.checkpoint.memory import InMemorySaver
+from pydantic import BaseModel
 
-from app.intergrations.langfuse import LangfuseConfig
+from app.integrations.langfuse import LangfuseConfig
 
 
 class LLMService:
@@ -37,13 +36,12 @@ class LLMService:
     ):
         self.model_name = model_name
         self.temperature = temperature
-        self.api_key = os.getenv("GEMINI_API_KEY")
         self.hf_token = os.getenv("HUGGINGFACE_API_KEY")
         self.memory_saver = InMemorySaver()
 
     # ── Model Factories ──────────────────────────────────────────────
 
-    def _create_huggingface_model(self, repo_id: Optional[str] = None) -> ChatHuggingFace:
+    def _create_huggingface_model(self, repo_id: str | None = None) -> ChatHuggingFace:
         """Create a HuggingFace Chat model using the Inference API."""
         model_id = repo_id or self.model_name
         llm = HuggingFaceEndpoint(
@@ -62,9 +60,9 @@ class LLMService:
         prompt_name: str,
         user_content: str,
         trace_name: str,
-        structured_output: Optional[BaseModel] = None,
-        conversation_id: Optional[str] = None,
-        use_short_term_memory: Optional[bool] = False,
+        structured_output: BaseModel | None = None,
+        conversation_id: str | None = None,
+        use_short_term_memory: bool | None = False,
     ) -> str:
         """
         Invoke the appropriate HuggingFace model.
@@ -91,7 +89,7 @@ class LLMService:
         system_prompt: str,
         user_content: str,
         trace_name: str,
-        model_id: Optional[str] = None,
+        model_id: str | None = None,
     ) -> str:
         """
         Single-shot call with a prompt that lives in the codebase (not in Langfuse).
@@ -177,7 +175,7 @@ class LLMService:
 
     # ── Embeddings ───────────────────────────────────────────────────
 
-    def get_embedding(self, text: str) -> List[float]:
+    def get_embedding(self, text: str) -> list[float]:
         """Generate an embedding vector for the given text."""
         embeddings = HuggingFaceEndpointEmbeddings(
             model=self.EMBEDDING_MODEL,

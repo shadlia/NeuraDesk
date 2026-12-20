@@ -34,7 +34,7 @@ export const GrowthBoardWidget = () => {
         if (!user?.id) return;
         setLoading(true);
         try {
-            const data = await api.getMemories(user.id);
+            const data = await api.getMemories();
             setMemories(data);
         } catch (err) {
             console.error("Failed to fetch memories:", err);
@@ -50,7 +50,7 @@ export const GrowthBoardWidget = () => {
     const handleDelete = async (factId: string) => {
         if (!user?.id) return;
         try {
-            await api.deleteMemory(factId, user.id);
+            await api.deleteMemory(factId);
             setMemories(prev => prev.filter(m => m.id !== factId));
             toast({
                 title: "Memory Forgotten",

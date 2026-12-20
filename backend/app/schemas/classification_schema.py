@@ -1,16 +1,6 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field
-from enum import Enum
-from typing import Optional, Literal
-
-
-class FactCategory(str, Enum):
-    """Categories for memory classification"""
-
-    PERSONAL = "personal"
-    PREFERENCE = "preference"
-    PROJECT = "project"
-    PROJECT_MILESTONE = "project_milestone"
-    EPHEMERAL = "ephemeral"
 
 
 class MemoryClassificationSchema(BaseModel):
@@ -30,11 +20,11 @@ class MemoryClassificationSchema(BaseModel):
         description="Importance score from 0.0 (not important) to 1.0 (very important)",
     )
     should_store: bool = Field(description="Whether this fact should be stored in long-term memory")
-    key: Optional[str] = Field(
+    key: str | None = Field(
         default=None,
         description="A concise key (e.g., 'skill_python', 'project_name', 'preference_theme'). For skills, prefix with 'skill_'.",
     )
-    value: Optional[str] = Field(
+    value: str | None = Field(
         default=None,
         description="The actual value of the fact. For milestones, use a full descriptive phrase. For skills, just the skill name or proficiency.",
     )

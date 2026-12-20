@@ -1,5 +1,3 @@
-from typing import Optional
-
 from app.ai.llm import _llm_service
 from app.schemas.classification_schema import MemoryClassificationSchema
 
@@ -26,8 +24,8 @@ def classify_fact_structured(user_message: str, user_facts: str) -> MemoryClassi
 def ai_response(
     user_message: str,
     user_facts: str,
-    context: Optional[str] = None,
-    conversation_id: Optional[str] = None,
+    context: str | None = None,
+    conversation_id: str | None = None,
 ) -> str:
     """
     Generate an AI response using the chat LLM.

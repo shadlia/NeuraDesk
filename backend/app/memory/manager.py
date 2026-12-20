@@ -1,6 +1,5 @@
 import time
 from datetime import datetime
-from typing import List, Optional
 
 from app.ai.llm import _llm_service
 from app.database.repositories.memory import MemoryRepository
@@ -34,8 +33,8 @@ class MemoryManager:
         user_id: str,
         user_message: str,
         profile: dict,
-        relevant_memories: List[dict] = None,
-    ) -> Optional[MemoryFact]:
+        relevant_memories: list[dict] = None,
+    ) -> MemoryFact | None:
         """
         Process a conversation turn to extract and store memories.
         Called after each AI response to check if anything should be remembered.
@@ -84,7 +83,7 @@ class MemoryManager:
         user_id: str,
         query: str,
         limit: int = 5,
-    ) -> List[MemoryFact]:
+    ) -> list[MemoryFact]:
         """
         Retrieve relevant memories for a given query via semantic (vector) search.
         """
@@ -135,7 +134,7 @@ class MemoryManager:
     # ── Private Helpers ──────────────────────────────────────────────
 
     @staticmethod
-    def _build_search_context(relevant_memories: Optional[List] = None) -> str:
+    def _build_search_context(relevant_memories: list | None = None) -> str:
         """Extract text values from memory objects/dicts into a single context string."""
         results = []
         for m in relevant_memories or []:
@@ -165,8 +164,8 @@ class MemoryManager:
         self,
         classification,
         profile: dict,
-        relevant_memories: Optional[List[MemoryFact]] = None,
-    ) -> Optional[str]:
+        relevant_memories: list[MemoryFact] | None = None,
+    ) -> str | None:
         """
         Entity resolution: determine if a new fact relates to an existing project.
         Scans both the structured profile and semantically retrieved memories.
@@ -225,8 +224,8 @@ class MemoryManager:
 
     @staticmethod
     def _collect_existing_projects(
-        profile: dict, relevant_memories: Optional[List] = None
-    ) -> List[dict]:
+        profile: dict, relevant_memories: list | None = None
+    ) -> list[dict]:
         """Pool all known project keys from profile and relevant memories."""
         projects = []
 
@@ -250,7 +249,7 @@ class MemoryManager:
             return key.split("_milestone_")[0]
         return key
 
-    def _resolve_fact_key(self, classification, base_project_key: Optional[str]) -> tuple[str, str]:
+    def _resolve_fact_key(self, classification, base_project_key: str | None) -> tuple[str, str]:
         """
         Determine the final storage key and category.
         Converts PROJECT updates to MILESTONEs and adds timestamps.
@@ -288,7 +287,7 @@ class MemoryManager:
     def _enhance_milestone_value(
         original_value: str,
         fact_key: str,
-        base_project_key: Optional[str],
+        base_project_key: str | None,
     ) -> str:
         """
         Enhance generic milestone descriptions (e.g. "finished") by

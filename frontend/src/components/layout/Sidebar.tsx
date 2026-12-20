@@ -44,7 +44,7 @@ export const Sidebar = ({ onSelectConversation, refreshTrigger = 0 }: SidebarPro
       
       try {
         setLoading(true);
-        const data = await api.getConversations(user.id);
+        const data = await api.getConversations();
         setConversations(data);
         setError(null);
       } catch (err) {

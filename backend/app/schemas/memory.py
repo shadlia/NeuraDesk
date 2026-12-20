@@ -1,10 +1,10 @@
-from pydantic import BaseModel
-from enum import Enum
-from typing import Optional
 from datetime import datetime
+from enum import StrEnum
+
+from pydantic import BaseModel
 
 
-class MemoryType(str, Enum):
+class MemoryType(StrEnum):
     """Classification of memory facts"""
 
     PERSONAL = "personal"  # Name, age, location, job title
@@ -17,15 +17,15 @@ class MemoryType(str, Enum):
 class MemoryFact(BaseModel):
     """Represents a single memory fact"""
 
-    id: Optional[str] = None
+    id: str | None = None
     user_id: str
     category: MemoryType
     importance: float
     key: str  # e.g., "name", "favorite_language", "project_alpha_id"
     value: str  # The actual fact
-    context: Optional[str] = None  # Additional context
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    context: str | None = None  # Additional context
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
 
 class MemoryQuery(BaseModel):
@@ -44,4 +44,4 @@ class MemoryClassificationResult(BaseModel):
     key: str
     value: str
     should_store: bool
-    reason: Optional[str] = None
+    reason: str | None = None
