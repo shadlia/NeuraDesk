@@ -1,7 +1,5 @@
 export interface LLMRequest {
-  user_id: string;
   message: string;
-  context: string;
   conversation_id?: string;
 }
 

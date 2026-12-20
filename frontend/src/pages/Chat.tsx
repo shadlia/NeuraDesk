@@ -124,9 +124,7 @@ const Chat = () => {
     // Call the actual backend API
     try {
       const response = await api.askLLM({
-        user_id: session?.user.id,
         message: text,
-        context: "", // Context can be added here later if needed
         conversation_id: currentConversationId || undefined,
       });
 

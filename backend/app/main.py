@@ -20,7 +20,7 @@ app.add_middleware(
 )
 
 app.include_router(chat.router, prefix="/api/v1", tags=["chat"])
-app.include_router(conversations.router, prefix="/api/v1", tags=["conversations"])
+app.include_router(conversations.router, prefix="/api/v1/conversations", tags=["conversations"])
 app.include_router(memory.router, prefix="/api/v1/memory", tags=["memory"])
 app.include_router(proof_of_work.router, prefix="/api/v1/proof-of-work", tags=["proof-of-work"])
 

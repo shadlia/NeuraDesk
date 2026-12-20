@@ -1,5 +1,4 @@
 import { client } from "./client";
-import { supabase } from "@/integrations/supabase/client";
 import {
   LLMRequest,
   LLMResponse,
@@ -10,68 +9,46 @@ import {
   ProofOfWorkRequest,
 } from "../types/api";
 
+/**
+ * Every call the app makes to the NeuraDesk backend.
+ * All of them act on the signed-in user (see ./client.ts).
+ */
 export const api = {
-  askLLM: async (data: LLMRequest): Promise<LLMResponse> => {
-    return client<LLMResponse>("/api/v1/chat", {
-      method: "POST",
-      body: JSON.stringify(data),
-    });
-  },
+  // ── Chat ──────────────────────────────────────────────────────────
+  askLLM: (data: LLMRequest) =>
+    client<LLMResponse>("/api/v1/chat", { method: "POST", body: JSON.stringify(data) }),
 
-  getConversations: async (userId: string): Promise<Conversation[]> => {
-    return client<Conversation[]>(`/api/v1/conversations/${userId}`, {
-      method: "GET",
-    });
-  },
+  // ── Conversations ─────────────────────────────────────────────────
+  getConversations: () => client<Conversation[]>("/api/v1/conversations"),
 
-  getMessages: async (conversationId: string): Promise<Message[]> => {
-    return client<Message[]>(`/api/v1/conversations/${conversationId}/messages`, {
-      method: "GET",
-    });
-  },
+  getConversation: (conversationId: string) =>
+    client<Conversation>(`/api/v1/conversations/${conversationId}`),
 
-  getConversation: async (conversationId: string): Promise<Conversation> => {
-    return client<Conversation>(`/api/v1/conversation/${conversationId}`, {
-      method: "GET",
-    });
-  },
+  getMessages: (conversationId: string) =>
+    client<Message[]>(`/api/v1/conversations/${conversationId}/messages`),
 
-  updateConversation: async (conversationId: string, updates: Partial<Conversation>): Promise<void> => {
-    return client<void>(`/api/v1/conversations/${conversationId}`, {
+  updateConversation: (
+    conversationId: string,
+    updates: Partial<Pick<Conversation, "title" | "is_favourite">>,
+  ) =>
+    client<void>(`/api/v1/conversations/${conversationId}`, {
       method: "PATCH",
       body: JSON.stringify(updates),
-    });
-  },
+    }),
 
-  deleteConversation: async (conversationId: string): Promise<void> => {
-    return client<void>(`/api/v1/conversations/${conversationId}`, {
-      method: "DELETE",
-    });
-  },
+  deleteConversation: (conversationId: string) =>
+    client<void>(`/api/v1/conversations/${conversationId}`, { method: "DELETE" }),
 
-  getMemories: async (userId: string): Promise<MemoryFact[]> => {
-    return client<MemoryFact[]>(`/api/v1/memory/${userId}`, {
-      method: "GET",
-    });
-  },
+  // ── Memory ────────────────────────────────────────────────────────
+  getMemories: () => client<MemoryFact[]>("/api/v1/memory"),
 
-  deleteMemory: async (factId: string, userId: string): Promise<void> => {
-    return client<void>(`/api/v1/memory/${factId}?user_id=${userId}`, {
-      method: "DELETE",
-    });
-  },
+  deleteMemory: (factId: string) =>
+    client<void>(`/api/v1/memory/${factId}`, { method: "DELETE" }),
 
-  // Sends the login token instead of a user id: the backend reads the user from it.
-  generateProofOfWork: async (data: ProofOfWorkRequest): Promise<ProofOfWorkDraft> => {
-    const {
-      data: { session },
-    } = await supabase.auth.getSession();
-    if (!session) throw new Error("Please sign in again.");
-
-    return client<ProofOfWorkDraft>("/api/v1/proof-of-work/generate", {
+  // ── Proof of work ─────────────────────────────────────────────────
+  generateProofOfWork: (data: ProofOfWorkRequest) =>
+    client<ProofOfWorkDraft>("/api/v1/proof-of-work/generate", {
       method: "POST",
-      headers: { Authorization: `Bearer ${session.access_token}` },
       body: JSON.stringify(data),
-    });
-  },
+    }),
 };

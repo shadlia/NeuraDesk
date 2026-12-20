@@ -232,16 +232,24 @@ CREATE TABLE messages (
 );
 ```
 
-### API Endpoint
+### API Endpoints
+
+Every endpoint except `/api/v1/health` needs `Authorization: Bearer <Supabase access token>`. The user is read from the token, never from the request, and a conversation or memory that belongs to someone else answers 404.
 
 **POST `/api/v1/chat`**
-- **Request:** `{ user_id, message, conversation_id? }`
+- **Request:** `{ message, conversation_id? }`
 - **Response:** `{ message, answer, conversation_id }`
 - **Behavior:** 
   - If `conversation_id` is null → creates new conversation
   - If `conversation_id` is provided → continues existing conversation
   - All messages are automatically saved to database
   
+**GET `/api/v1/conversations`**, **GET `/api/v1/conversations/{conversation_id}`**, **GET `/api/v1/conversations/{conversation_id}/messages`**
+- **Behavior:** The signed-in user's conversations, one conversation's details, and its messages (oldest first)
+
+**GET `/api/v1/memory`**, **DELETE `/api/v1/memory/{fact_id}`**
+- **Behavior:** List (optionally `?category=`) or delete the signed-in user's stored facts
+
 **PATCH `/api/v1/conversations/{conversation_id}`**
 - **Request:** `{ title?, is_favourite? }`
 - **Response:** `{ status: "success" }`
@@ -253,7 +261,6 @@ CREATE TABLE messages (
 - **Behavior:** Permanently deletes conversation and all associated messages
 
 **POST `/api/v1/proof-of-work/generate`**
-- **Auth:** `Authorization: Bearer <Supabase access token>`. The user is read from the token, not from the request.
 - **Request:** `{ format: "weekly_recap" | "review_notes" | "cv_bullets" | "linkedin_post", start_date?, end_date? }`
 - **Response:** `{ title, items: [{ text, sources }], text, memories_used, dropped_items }`
 - **Behavior:** Drafts the chosen format from the user's stored milestones, projects and skills in the date range. Lines that do not cite a stored memory are dropped.
@@ -307,9 +314,12 @@ NeuraDesk/
 │   │   ├── main.py                    # FastAPI entry point with CORS & routing
 │   │   │
 │   │   ├── api/                       # 🌐 API Layer (Outer)
-│   │   │   ├── deps.py               # Dependency injection
+│   │   │   ├── deps.py               # Login check and conversation ownership check
 │   │   │   └── v1/
-│   │   │       └── chat.py           # Chat endpoints (/api/v1/chat, /api/v1/test)
+│   │   │       ├── chat.py           # POST /api/v1/chat
+│   │   │       ├── conversations.py  # List, read, rename, favorite, delete conversations
+│   │   │       ├── memory.py         # List and delete stored facts
+│   │   │       └── proof_of_work.py  # Proof-of-work generator
 │   │   │
 │   │   ├── services/                  # 🧠 Business Logic Layer
 │   │   │   ├── chat_service.py       # Chat orchestration & LLM invocation

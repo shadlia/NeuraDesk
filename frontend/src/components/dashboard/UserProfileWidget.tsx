@@ -18,7 +18,7 @@ export const UserProfileWidget = () => {
     const fetchMemories = React.useCallback(async () => {
         if (!user?.id) return;
         try {
-            const data = await api.getMemories(user.id);
+            const data = await api.getMemories();
             setMemories(data);
         } catch (err) {
             console.error("Failed to fetch memories:", err);
@@ -34,7 +34,7 @@ export const UserProfileWidget = () => {
     const handleDelete = async (factId: string) => {
         if (!user?.id) return;
         try {
-            await api.deleteMemory(factId, user.id);
+            await api.deleteMemory(factId);
             setMemories(prev => prev.filter(m => m.id !== factId));
             toast({
                 title: "Memory Forgotten",

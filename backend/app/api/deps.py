@@ -1,5 +1,9 @@
+"""Shared FastAPI dependencies: who is calling, and what they are allowed to touch."""
+
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+
+from app.schemas.conversations import Conversation
 
 _bearer = HTTPBearer(auto_error=False)
 
@@ -34,3 +38,26 @@ def get_current_user_id(
     if user is None or not getattr(user, "id", None):
         raise unauthorized
     return str(user.id)
+
+
+def require_owned_conversation(conversation_id: str, user_id: str) -> Conversation:
+    """
+    Return the conversation if it belongs to ``user_id``.
+
+    A conversation that belongs to someone else gets the same 404 as one that does
+    not exist, so nobody can find out which ids are real.
+    """
+    from app.database.repositories.conversations import ConversationRepository
+
+    conversation = ConversationRepository().get_conversation(conversation_id)
+    if conversation is None or conversation.user_id != user_id:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Conversation not found")
+    return conversation
+
+
+def get_owned_conversation(
+    conversation_id: str,
+    user_id: str = Depends(get_current_user_id),
+) -> Conversation:
+    """Dependency for routes with ``{conversation_id}`` in the path."""
+    return require_owned_conversation(conversation_id, user_id)
