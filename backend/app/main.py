@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.api.v1 import chat, memory, proof_of_work
+
+from app.api.v1 import chat, conversations, memory, proof_of_work
 
 app = FastAPI(title="NeuraDesk Backend - Phase 1")
 
@@ -19,10 +20,11 @@ app.add_middleware(
 )
 
 app.include_router(chat.router, prefix="/api/v1", tags=["chat"])
+app.include_router(conversations.router, prefix="/api/v1", tags=["conversations"])
 app.include_router(memory.router, prefix="/api/v1/memory", tags=["memory"])
 app.include_router(proof_of_work.router, prefix="/api/v1/proof-of-work", tags=["proof-of-work"])
 
 
 @app.get("/api/v1/health")
-def root():
+def health():
     return {"message": "NeuraDesk Backend Running!"}

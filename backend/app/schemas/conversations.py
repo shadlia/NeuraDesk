@@ -12,5 +12,7 @@ class Conversation(BaseModel):
 
 
 class ConversationUpdate(BaseModel):
-    title: str = None
-    is_favourite: bool = None
+    """Fields a user may change. Leave a field out to keep its current value."""
+
+    title: str | None = None
+    is_favourite: bool | None = None

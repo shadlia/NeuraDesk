@@ -1,5 +1,3 @@
-from typing import List
-import os
 from app.database.client import supabase_client
 
 
@@ -14,7 +12,7 @@ class VectorRepository:
         self.table_name = "memory_embeddings"
 
     async def store_embedding(
-        self, user_id: str, text: str, embedding: List[float], metadata: dict = None
+        self, user_id: str, text: str, embedding: list[float], metadata: dict = None
     ) -> str:
         """
         Store an embedding with associated text and metadata.
@@ -36,10 +34,10 @@ class VectorRepository:
     async def search_similar(
         self,
         user_id: str,
-        query_embedding: List[float],
+        query_embedding: list[float],
         limit: int = 5,
         match_threshold: float = 0.3,
-    ) -> List[dict]:
+    ) -> list[dict]:
         """
         Search for similar embeddings using cosine similarity.
         Returns list of {content, metadata, similarity}
@@ -56,7 +54,7 @@ class VectorRepository:
 
         return result.data
 
-    async def delete_embeddings(self, user_id: str, ids: List[str]) -> bool:
+    async def delete_embeddings(self, user_id: str, ids: list[str]) -> bool:
         """Delete specific embeddings"""
         result = (
             self.client.table(self.table_name)

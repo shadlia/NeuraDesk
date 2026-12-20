@@ -1,7 +1,8 @@
-from supabase import create_client, Client
 import os
 from typing import Optional
+
 from dotenv import load_dotenv
+from supabase import Client, create_client
 
 # Load environment variables from .env file
 load_dotenv()
@@ -14,7 +15,7 @@ class SupabaseClient:
     """
 
     _instance: Optional["SupabaseClient"] = None
-    _client: Optional[Client] = None
+    _client: Client | None = None
 
     def __new__(cls):
         if cls._instance is None:

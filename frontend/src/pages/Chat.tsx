@@ -18,7 +18,7 @@ interface Message {
   timestamp: string;
 }
 
-const Index = () => {
+const Chat = () => {
   const { session, signOut } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -186,4 +186,4 @@ const Index = () => {
   );
 };
 
-export default Index;
+export default Chat;
