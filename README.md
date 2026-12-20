@@ -247,7 +247,7 @@ CREATE TABLE messages (
 - **Request:** `{ format: "weekly_recap" | "review_notes" | "cv_bullets" | "linkedin_post", start_date?, end_date? }`
 - **Response:** `{ title, items: [{ text, sources }], text, memories_used, dropped_items }`
 - **Behavior:** Drafts the chosen format from the user's stored milestones, projects and skills in the date range. Lines that do not cite a stored memory are dropped.
-- **Tests:** `cd backend && pip install -r requirements-dev.txt && pytest`
+- **Tests:** `cd backend && pip install -r requirements-dev.txt && pytest`. To also run one test against the real database and model: `POW_LIVE_TOKEN=<Supabase access token> pytest -k live -s`
 
 ---
 
