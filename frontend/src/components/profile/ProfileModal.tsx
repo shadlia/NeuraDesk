@@ -51,13 +51,6 @@ export const ProfileModal = ({ open, onOpenChange }: ProfileModalProps) => {
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const [isChangingPassword, setIsChangingPassword] = useState(false);
 
-  // Load profile data
-  useEffect(() => {
-    if (open && user) {
-      loadProfile();
-    }
-  }, [open, user, loadProfile]);
-
   const loadProfile = useCallback(async () => {
     setIsLoading(true);
     try {
@@ -93,6 +86,13 @@ export const ProfileModal = ({ open, onOpenChange }: ProfileModalProps) => {
       setIsLoading(false);
     }
   }, [user]);
+
+  // Load profile data
+  useEffect(() => {
+    if (open && user) {
+      loadProfile();
+    }
+  }, [open, user, loadProfile]);
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
